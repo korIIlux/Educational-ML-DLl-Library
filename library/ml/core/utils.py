@@ -58,3 +58,23 @@ def batch_iterator(X, y=None, batch_size=32):
             yield X[i:i + batch_size]
         else:
             yield X[i:i + batch_size], y[i:i + batch_size]
+
+
+def pairwise_euclidean_distance(X: np.ndarray, squared: bool = False) -> np.ndarray:
+
+    X = check_array(X)
+
+    X_sq = np.sum(X ** 2, axis=1, keepdims=True)
+    cross = X @ X.T
+
+    dist_sq = X_sq + X_sq.T - 2 * cross
+    dist_sq = np.maximum(dist_sq, 0)
+
+    if not squared:
+        distances = np.sqrt(dist_sq)
+    else:
+        distances = dist_sq
+
+    np.fill_diagonal(distances, 0.0)
+
+    return distances

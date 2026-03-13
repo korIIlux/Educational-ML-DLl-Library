@@ -136,3 +136,52 @@ def plot_topk_scores(scores, top_ids, query_idx=0, title="Top-k Cosine Similarit
     plt.grid(True)
     plt.show()
 
+
+def plot_clusters_2d(X, labels, centroids=None, title="KMeans Clusters"):
+    plt.scatter(X[:,0], X[:,1], c=labels, cmap='viridis', edgecolor='k', alpha=0.7)
+    if centroids is not None:
+        plt.scatter(centroids[:,0], centroids[:,1], s=200, c='red', marker='X')
+    plt.title(title)
+    plt.show()
+
+
+def plot_elbow(k_range, inertias, title="Elbow Method"):
+    plt.plot(k_range, inertias, marker='o')
+    plt.xlabel("Number of clusters k")
+    plt.ylabel("WCSS (inertia)")
+    plt.title(title)
+    plt.show()
+
+
+def plot_dbscan_clusters(X, labels, title="DBSCAN Clusters"):
+
+    unique_labels = set(labels)
+
+    colors = plt.cm.tab10(np.linspace(0, 1, len(unique_labels)))
+
+    plt.figure(figsize=(6, 5))
+
+    for label, color in zip(unique_labels, colors):
+
+        if label == -1:
+            color = "black"
+            marker = "x"
+            label_name = "noise"
+        else:
+            marker = "o"
+            label_name = f"cluster {label}"
+
+        mask = labels == label
+
+        plt.scatter(
+            X[mask, 0],
+            X[mask, 1],
+            c=[color],
+            marker=marker,
+            label=label_name,
+            alpha=0.7
+        )
+
+    plt.title(title)
+    plt.legend()
+    plt.show()
