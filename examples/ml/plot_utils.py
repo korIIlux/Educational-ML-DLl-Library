@@ -93,3 +93,46 @@ def plot_explained_variance_ratio(pca, title="Explained Variance Ratio"):
     plt.legend()
     plt.grid(True)
     plt.show()
+
+
+def plot_knn_regression(X, y, model, title="KNN Regression"):
+    plt.figure(figsize=(8,6))
+    plt.scatter(X[:,0], y, color='blue', label='True', alpha=0.6)
+    y_pred = model.predict(X)
+    plt.scatter(X[:,0], y_pred, color='red', label='Predicted', alpha=0.6)
+    plt.title(title)
+    plt.xlabel("Feature 1")
+    plt.ylabel("Target")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+
+def plot_cosine_2d(vectors, queries, top_ids, title="Cosine Similarity Search"):
+    plt.figure(figsize=(8,6))
+    plt.scatter(vectors[:,0], vectors[:,1], c='blue', label='Database')
+    plt.scatter(queries[:,0], queries[:,1], c='red', marker='x', label='Query', s=100)
+
+    for i, query in enumerate(queries):
+        for idx in top_ids[i]:
+            plt.plot([query[0], vectors[idx,0]], [query[1], vectors[idx,1]], 'k--', alpha=0.5)
+
+    plt.title(title)
+    plt.xlabel("Dim 1")
+    plt.ylabel("Dim 2")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+
+def plot_topk_scores(scores, top_ids, query_idx=0, title="Top-k Cosine Similarities"):
+    plt.figure(figsize=(8,5))
+    ids = top_ids[query_idx]
+    s = scores[query_idx]
+    plt.bar(range(len(ids)), s, tick_label=[str(i) for i in ids], alpha=0.7)
+    plt.title(title + f" (Query {query_idx})")
+    plt.xlabel("Vector ID")
+    plt.ylabel("Cosine Similarity")
+    plt.grid(True)
+    plt.show()
+
