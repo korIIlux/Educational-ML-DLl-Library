@@ -40,3 +40,9 @@ class ProbabilisticClassifierMixin:
         raise NotImplementedError(
             f"{self.__class__.__name__} does not implement predict_proba."
         )
+
+
+class TransformerMixin:
+
+    def fit_transform(self, X: np.ndarray, y=None):
+        return self.fit(X, y).transform(X)

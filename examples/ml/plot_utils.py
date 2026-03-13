@@ -63,3 +63,33 @@ def plot_decision_boundary(X, y, model, title="Decision Boundary"):
     plt.ylabel("Feature 2")
     plt.grid(True)
     plt.show()
+
+
+def plot_pca_2d(X_transformed, y=None, title="PCA 2D Projection"):
+    plt.figure(figsize=(8,6))
+    if y is None:
+        plt.scatter(X_transformed[:,0], X_transformed[:,1], alpha=0.7)
+    else:
+        classes = np.unique(y)
+        for cls in classes:
+            plt.scatter(X_transformed[y==cls,0], X_transformed[y==cls,1], label=str(cls), alpha=0.7)
+        plt.legend()
+    plt.xlabel("PC1")
+    plt.ylabel("PC2")
+    plt.title(title)
+    plt.grid(True)
+    plt.show()
+
+
+def plot_explained_variance_ratio(pca, title="Explained Variance Ratio"):
+    ratios = pca.explained_variance_ratio_
+    cumulative = np.cumsum(ratios)
+    plt.figure(figsize=(8,5))
+    plt.bar(range(1, len(ratios)+1), ratios, alpha=0.5, label="Individual")
+    plt.step(range(1, len(cumulative)+1), cumulative, where="mid", label="Cumulative")
+    plt.xlabel("Principal Components")
+    plt.ylabel("Explained Variance Ratio")
+    plt.title(title)
+    plt.legend()
+    plt.grid(True)
+    plt.show()
