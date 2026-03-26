@@ -80,8 +80,7 @@ class LinearRegression(BaseEstimator, RegressionMixin, IterativeEstimatorMixin):
             y_pred = X @ self.coef_
             error = y_pred - y
 
-            gradient = (2 / n_samples) * (X.T @ error)
-            gradient += self._regularization_gradient()
+            gradient = (2 / n_samples) * (X.T @ error) + self._regularization_gradient()
 
             self.coef_ -= self.lr * gradient
 

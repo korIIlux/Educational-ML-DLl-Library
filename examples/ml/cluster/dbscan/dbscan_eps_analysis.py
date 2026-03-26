@@ -8,7 +8,7 @@ from library.ml.metrics.clustering import davies_bouldin_score, silhouette_score
 X, _ = make_blobs(
     n_samples=500,
     centers=4,
-    cluster_std=0.6,
+    cluster_std=1.2,
     random_state=42
 )
 

@@ -5,7 +5,7 @@ from library.ml.clusters.kmeans import KMeans
 from library.ml.metrics.clustering import silhouette_score, davies_bouldin_score, calinski_harabasz_score
 
 X, y_true = make_blobs(
-    n_samples=300, centers=4, cluster_std=0.6, random_state=42
+    n_samples=300, centers=4, cluster_std=0.8, random_state=42
 )
 
 kmeans_pp = KMeans(n_clusters=4, init='k-means++', n_init=5, max_iter=100, random_state=42)

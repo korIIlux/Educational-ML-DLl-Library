@@ -36,7 +36,7 @@ class PCA(BaseEstimator, TransformerMixin):
         explained_variance = (S ** 2) / (n_samples - 1)
         total_variance = explained_variance.sum()
 
-        explained_variance_ratio = explained_variance / total_variance
+        explained_variance_ratio = explained_variance / total_variance  #сколько дисперсии объясняет каждая компонента
 
         n_selected = self._select_n_components(explained_variance_ratio)
 
@@ -76,7 +76,7 @@ class PCA(BaseEstimator, TransformerMixin):
 
         if isinstance(self.n_components, float):
             if not (0 < self.n_components <= 1):
-                raise ValueError("n_components as float must be in (0,1].")
+                raise ValueError("n_components as float must be in (0,1).")
 
             cumulative = np.cumsum(explained_variance_ratio)
             return np.searchsorted(cumulative, self.n_components) + 1
